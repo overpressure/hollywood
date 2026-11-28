@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Unlicense
-"""Meta Quest 2's checks for python -m overpressure doctor: .env and the host tools, from overpressure's shared ones."""
+"""Meta Quest 2's checks for overpressure doctor: .env and the host tools, from overpressure's shared ones."""
 
 from __future__ import annotations
 
