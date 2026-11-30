@@ -6,7 +6,7 @@ rules, [GOVERNANCE.md](https://github.com/overpressure/.github/blob/main/GOVERNA
 what). This repository is dropped into `devices/hollywood/` of an overpressure checkout (for development a clone:
 `git clone https://github.com/overpressure/hollywood devices/hollywood`). Paths are relative to this repository;
 commands run from the overpressure checkout's root. The tooling and its tests import overpressure only through
-`overpressure.api.v1`, and never its window or command line. CI runs this repository against overpressure's
+`overpressure.api.v2`, and never its app or command line. CI runs this repository against overpressure's
 `main`.
 
 ## Where things stand
@@ -29,10 +29,15 @@ overpressure are GitHub URLs. Releasing: [docs/releasing.md](docs/releasing.md).
 
 - `headset.json`: codename, name, version, the headset interface it was made for (`api`); a release zip carries its
   commit and date.
-- `tooling/`: the host tooling, reached as `overpressure --device hollywood COMMAND`. `__init__.py` holds
-  `HEADSET` (its commands, the window's steps, its doctor checks); `localconfig.py` its `.env` settings
-  (`HOLLYWOOD_` keys, `env.example`); `doctor.py` its checks; `dev.py` the development commands.
-- `tests/`: host tests, no hardware. `docs/`: its documents. `.github/`: CI and the release workflow.
+- `tooling/`: the host tooling, reached as `overpressure --device hollywood COMMAND`, in folders by role as the
+  PICO 4's ([its layout](https://github.com/overpressure/phoenix/blob/main/CLAUDE.md#layout)). `__init__.py` holds
+  `HEADSET` (its commands, the window's steps, its doctor checks), beside `localconfig.py` (its settings: the
+  defaults, what the installer records, a developer's `.env` overrides with `HOLLYWOOD_` keys, `env.example`) and
+  `doctor.py` (its checks). `development/`: `devloop.py` the development commands (`dev`). The installer's plans and
+  the look at the headset go into `installer/`, what comes from the stock system into `stock/`. A command's module is
+  named within the package, dotted in a folder (`development.devloop`).
+- `tests/`: host tests, no hardware, in the same folders. `docs/`: its documents. `.github/`: CI and the release
+  workflow.
 - Private and generated, ignored, at the overpressure checkout's root: `backup/hollywood/` (its identity and
   backups), `assets/hollywood/` (its loader and other private files), `cache/`, `out/`, `.env`. Its own folders
   under `backup/` and `assets/` let other headsets share the computer (`CODENAME`).

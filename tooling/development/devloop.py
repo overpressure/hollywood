@@ -4,7 +4,8 @@
     overpressure --device hollywood dev status   what this computer sees of the headset on USB
 
 A starting point: it reads nothing but adb's list. The headset's own commands (images, flashing, a
-development loop) go here or into modules of their own, each named in HEADSET.commands().
+development loop) go here or into modules of their own, each named in HEADSET.commands(), in the folder of
+their role (development/, installer/, stock/).
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import argparse
 import subprocess
 import sys
 
-from . import localconfig
+from devices.hollywood.tooling import localconfig
 
 
 def status() -> int:
