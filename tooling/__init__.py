@@ -2,20 +2,22 @@
 """Meta Quest 2's host tooling: HEADSET, its commands, the window's steps and its doctor checks.
 
 overpressure loads HEADSET from here (docs/adding-a-headset.md in overpressure). The template's one command,
-dev status, shows how a command and a window step reach the headset; the headset's own workflow replaces it:
-its images, its installer (install_plan, workflows), its backup (backup_set) and its logs (support_files).
+dev status (development/devloop.py), shows how a command and a window step reach the headset; the headset's own
+workflow replaces it: its images, its installer (install_plan, workflows, questions), its look at the headset on USB
+(assess), its backup (backup_set) and its logs (support_files), each in the folder of its role (development/,
+installer/, stock/), as the PICO 4's are.
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from overpressure.api.v1.headset import Command, Headset, Info, Step, tools_step
+from overpressure.api.v2.headset import Command, Headset, Info, Step, tools_step
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
-    from overpressure.api.v1.doctor import Check, Host
+    from overpressure.api.v2.doctor import Check, Host
 
 
 class Hollywood(Headset):
@@ -25,7 +27,7 @@ class Hollywood(Headset):
 
     def commands(self) -> dict[str, Command]:
         """Return the command line: overpressure --device hollywood dev status."""
-        return {"dev": Command("dev", "the development commands: dev status")}
+        return {"dev": Command("development.devloop", "the development commands: dev status")}
 
     def steps(self) -> Sequence[Step]:
         """Return the window's steps, in order: the host tools, then what reaches the headset."""

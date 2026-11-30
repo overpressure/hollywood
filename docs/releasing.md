@@ -20,8 +20,8 @@ overpressure that runs it installs the release, also later ones, and the release
 
 1. **Ready.** Everything is on `main`, CI is green, and no issue the release depends on is open. An overpressure
    release runs this headset's `api` already (the notes need one).
-2. **The version.** With overpressure checked out beside this repository as `.overpressure`:
-   `python .overpressure/scripts/release.py bump beta --version-file headset.json` (or `stable`) writes the
+2. **The version.** From overpressure's checkout root,
+   `python scripts/release.py bump beta --version-file devices/hollywood/headset.json` (or `stable`) writes the
    release's version and prints it. That change goes to `main` by pull request.
 3. **The tag.** An annotated tag on that commit of `main`, named exactly as the version: its first line the
    release's title, the rest the release's own words, what was checked on the headset and what is known not to
@@ -41,7 +41,7 @@ overpressure that runs it installs the release, also later ones, and the release
    and its author), makes the source zip with `git archive` and creates the GitHub release, a pre-release for a
    beta. Then it closes the issues the release brings: every open issue whose Stage is Awaiting release gets the
    release's link.
-5. **The next version.** `python .overpressure/scripts/release.py bump next --version-file headset.json` writes
+5. **The next version.** `python scripts/release.py bump next --version-file devices/hollywood/headset.json` writes
    the next development version, by pull request.
 6. **The catalogue.** For its first release, the headset gets its entry in overpressure's
    `overpressure/catalogue.py`, by pull request there: then the app offers it.
