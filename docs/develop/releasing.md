@@ -8,12 +8,12 @@ makes the release overpressure downloads (`overpressure headset add hollywood`, 
 ## Versions
 
 Calendar versions, as overpressure's
-([versions across the project](https://github.com/overpressure/overpressure/blob/main/docs/releasing.md#versions-across-the-project)):
+([versions across the project](https://github.com/overpressure/overpressure/blob/main/docs/develop/releasing.md#versions-across-the-project)):
 a release is `YYYY.M.PATCH` (the month without a leading zero, that month's releases counted from 0), a beta the
 coming release with `bN` from `b0`, and `main` between releases the next one as a development version
 (`2026.12.0.dev0`); a download of `main` is shown with its commit's time. The tag is the version itself, the same as
-`version` in [headset.json](../headset.json). A beta is a pre-release: `headset add hollywood` takes it while there is
-no stable release. `api` in `headset.json` names the overpressure headset interface the release needs: every
+`version` in [headset.json](../../headset.json). A beta is a pre-release: `headset add hollywood` takes it while there
+is no stable release. `api` in `headset.json` names the overpressure headset interface the release needs: every
 overpressure that runs it installs the release, also later ones, and the release's notes name the oldest one.
 
 ## A release
@@ -32,12 +32,12 @@ overpressure that runs it installs the release, also later ones, and the release
    git push origin 2026.12.0b0
    ```
 
-4. **CI** ([release.yml](../.github/workflows/release.yml), through overpressure's
+4. **CI** ([release.yml](../../.github/workflows/release.yml), through overpressure's
    [headset-release.yml](https://github.com/overpressure/overpressure/blob/main/.github/workflows/headset-release.yml))
    runs every check of CI on the tagged commit, refuses
    a tag that is not annotated, not on `main`, not a calendar release or another version than `headset.json`'s,
    writes the notes and `CHANGELOG.md` with overpressure's `scripts/release.py notes` (git-cliff,
-   [cliff.toml](../cliff.toml)), naming the oldest overpressure release that runs `api` and the contributors (each change's pull request
+   [cliff.toml](../../cliff.toml)), naming the oldest overpressure release that runs `api` and the contributors (each change's pull request
    and its author), makes the source zip with `git archive` and creates the GitHub release, a pre-release for a
    beta. Then it closes the issues the release brings: every open issue whose Stage is Awaiting release gets the
    release's link.
