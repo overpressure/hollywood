@@ -3,6 +3,7 @@
  "name": "Meta Quest 2",
  "version": "2026.11.0.dev0",
  "api": "2.0",
+ "flavours": ["steamos"],
  "commit": "$Format:%H$",
  "date": "$Format:%ct$"
 }
