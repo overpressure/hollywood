@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Unlicense
 """Meta Quest 2's host tooling: HEADSET, its commands, the window's steps and its doctor checks.
 
-overpressure loads HEADSET from here (docs/adding-a-headset.md in overpressure). The template's one command,
+overpressure loads HEADSET from here (docs/develop/adding-a-headset.md in overpressure). The template's one command,
 dev status (development/devloop.py), shows how a command and a window step reach the headset; the headset's own
 workflow replaces it: its images, its installer (install_plan, workflows, questions), its look at the headset on USB
 (assess), its backup (backup_set) and its logs (support_files), each in the folder of its role (development/,

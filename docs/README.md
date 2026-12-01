@@ -3,6 +3,10 @@
 How Meta Quest 2's system works, how it is built and how it is tested. What works and how to install it: the
 [README](../README.md).
 
+The documents come in parts by reader. Meta Quest 2 is in development: only the contributors' part has documents
+yet; the parts for owners (`use/`), for how it works (`internals/`) and for looking facts up (`reference/`) follow
+with their content.
+
 | Document | Contents |
 | --- | --- |
-| [releasing.md](releasing.md) | how a release is made |
+| [develop/](develop/README.md) | for contributors: how a release is made |
