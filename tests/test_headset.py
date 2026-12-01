@@ -19,6 +19,9 @@ class HeadsetTests(unittest.TestCase):
         self.assertEqual(HEADSET.info.codename, manifest["codename"])
         self.assertEqual(HEADSET.info.name, manifest["name"])
 
+    def test_its_install_builds_steamos_and_asks_nothing_about_it(self):
+        self.assertEqual([f.key for f in HEADSET.flavours()], ["steamos"])  # headset.json's flavours
+
     def test_this_overpressure_runs_it(self):
         registry = discover()
         self.assertNotIn("hollywood", registry.refused)

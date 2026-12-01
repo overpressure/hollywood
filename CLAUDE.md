@@ -27,8 +27,10 @@ overpressure are GitHub URLs. Releasing: [docs/releasing.md](docs/releasing.md).
 
 ## Layout
 
-- `headset.json`: codename, name, version, the headset interface it was made for (`api`); a release zip carries its
-  commit and date.
+- `headset.json`: codename, name, version, the headset interface it was made for (`api`), and its flavours, the
+  systems its install can build (`steamos` alone, so the install asks nothing about it:
+  [flavours](https://github.com/overpressure/overpressure/blob/main/docs/adding-a-headset.md#flavours)); a release
+  zip carries its commit and date.
 - `tooling/`: the host tooling, reached as `overpressure --device hollywood COMMAND`, in folders by role as the
   PICO 4's ([its layout](https://github.com/overpressure/phoenix/blob/main/CLAUDE.md#layout)). `__init__.py` holds
   `HEADSET` (its commands, the window's steps, its doctor checks), beside `localconfig.py` (its settings: the
