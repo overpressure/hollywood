@@ -9,4 +9,4 @@ with their content.
 
 | Document | Contents |
 | --- | --- |
-| [develop/](develop/README.md) | for contributors: how a release is made |
+| [develop/](develop/README.md) | for contributors: the repository's layout, how a release is made |

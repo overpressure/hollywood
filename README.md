@@ -126,4 +126,4 @@ Questions and quick help: the [Meta Quest 2 room](https://matrix.to/#/#overpress
 ## For developers
 
 How it works, how it is built and how it is tested: [docs/](docs/), starting with
-[CLAUDE.md](CLAUDE.md) and [docs/develop/releasing.md](docs/develop/releasing.md).
+[AGENTS.md](AGENTS.md) and [docs/develop/releasing.md](docs/develop/releasing.md).
