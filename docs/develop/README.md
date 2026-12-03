@@ -1,8 +1,9 @@
 # Developing
 
-For contributors to Meta Quest 2's module: how its work is released. The development guidance, its layout and its
-commands are in [CLAUDE.md](../../CLAUDE.md).
+For contributors to Meta Quest 2's module: how it is laid out and how its work is released. What a coding agent
+needs to start, the commands and the hard rules: [AGENTS.md](../../AGENTS.md).
 
 | Document | Contents |
 | --- | --- |
+| [layout.md](layout.md) | the repository: each file and folder, where new code goes, the private files |
 | [releasing.md](releasing.md) | how a release is made |

@@ -1,0 +1,67 @@
+# AGENTS.md
+
+The **Meta Quest 2** (`hollywood`, Snapdragon XR2) gets Linux and a SteamOS-compatible system from
+[overpressure](https://github.com/overpressure/overpressure), on Valve's Steam Frame kernel. This repository is its
+module, with its own releases: the host tooling overpressure loads for it, its tests and its documents. It is
+dropped into `devices/hollywood/` of an overpressure checkout. The Meta Quest 2 is in development, with nothing to
+install yet; each feature's status is in [README.md](README.md), what comes next in this repository's GitHub
+issues.
+
+The project's rules for issues, documents, code and changes:
+[conventions](https://github.com/overpressure/overpressure/blob/main/docs/develop/conventions.md). Who reviews and
+releases what: [GOVERNANCE.md](https://github.com/overpressure/.github/blob/main/GOVERNANCE.md).
+
+## Setup and commands
+
+An overpressure checkout set up for development
+([setting up](https://github.com/overpressure/overpressure/blob/main/docs/develop/setup.md)), with this repository
+cloned into it; every command runs from the overpressure checkout's root:
+
+```sh
+git clone https://github.com/overpressure/hollywood devices/hollywood   # once; headset add never replaces it
+uv run python -m unittest discover -t . -s devices/hollywood/tests     # host tests, seconds, no hardware
+uv run ruff format --check devices/hollywood && uv run ruff check devices/hollywood && uv run ty check devices/hollywood
+python scripts/check-docs.py --repo devices/hollywood                  # links, the README, AGENTS.md
+python scripts/check-private.py --repo devices/hollywood --history     # identifiers and vendor data, in every commit
+uv run overpressure devices                                             # it loads, or why not
+uv run overpressure --device hollywood steps                            # its steps and their command lines
+uv run overpressure --device hollywood dev status                       # what this computer sees of the headset
+```
+
+Commands that touch the headset ask to accept a disclaimer first: in unattended runs pass `--accept-disclaimer`.
+
+## Layout
+
+- `headset.json`: codename, name, version, the headset interface it was made for (`api`) and its flavours.
+- `tooling/`: the host tooling, `HEADSET` in `__init__.py`, in folders by role; `tests/`: its host tests, in the
+  same folders. `.github/`: CI and the release workflow.
+- `docs/`: so far only [develop](docs/develop/README.md) ([docs/README.md](docs/README.md)).
+- Private and generated, ignored, at the overpressure checkout's root: `backup/hollywood/`, `assets/hollywood/`,
+  `cache/`, `out/`, `.env`.
+
+Each file and folder, and where new code goes: [the repository](docs/develop/layout.md).
+
+## Hard rules
+
+- **Private data.** Never commit or pass on device data or vendor files: the ignored folders above stay private.
+  No device serials or similar identifiers in code or documents; they belong in `.env`.
+- **Hardware needs a recoverable path.** Before anything writes to the headset, a verified backup exists and the
+  way back to stock is known to work. Ask before the first flash or low-level action of a session. What must never
+  be written on the Meta Quest 2, and what crashes its kernel, is named here as it is found.
+- **One build at a time:** builds share their build roots and caches.
+- **overpressure only through its interface:** the tooling and its tests import overpressure only through
+  `overpressure.api.v2`, never its app or command line.
+
+## Hardware workflow
+
+How the Meta Quest 2 is put into development mode, reached, flashed and brought back to stock is not worked out
+yet. As it is found, it goes in a few lines here, and its walkthrough and traps into a document in
+[docs/develop/](docs/develop/README.md).
+
+## Changes
+
+A branch and a pull request against `main`, titled as a conventional commit; merged by rebase or squash once `ci`
+passes and the code owners approved
+([conventions](https://github.com/overpressure/overpressure/blob/main/docs/develop/conventions.md#changes)). A
+change overpressure needs too lands there first. CI runs this repository against overpressure's `main`. When a
+result changes, change its row in the README. Releasing: [docs/develop/releasing.md](docs/develop/releasing.md).
