@@ -1,6 +1,6 @@
 # Developing
 
-For contributors to Meta Quest 2's module: how it is laid out and how its work is released. What a coding agent
+For contributors to the Meta Quest 2 plugin: how it is laid out and how its work is released. What a coding agent
 needs to start, the commands and the hard rules: [AGENTS.md](../../AGENTS.md).
 
 | Document | Contents |

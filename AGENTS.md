@@ -2,7 +2,7 @@
 
 The **Meta Quest 2** (`hollywood`, Snapdragon XR2) gets Linux and a SteamOS-compatible system from
 [overpressure](https://github.com/overpressure/overpressure), on Valve's Steam Frame kernel. This repository is its
-module, with its own releases: the host tooling overpressure loads for it, its tests and its documents. It is
+plugin, with its own releases: the host tooling overpressure loads for it, its tests and its documents. It is
 dropped into `devices/hollywood/` of an overpressure checkout. The Meta Quest 2 is in development, with nothing to
 install yet; each feature's status is in [README.md](README.md), what comes next in this repository's GitHub
 issues.
@@ -32,7 +32,7 @@ Commands that touch the headset ask to accept a disclaimer first: in unattended 
 
 ## Layout
 
-- `headset.json`: codename, name, version, the headset interface it was made for (`api`) and its flavours.
+- `headset.json`: codename, name, version, the plugin API it was made for (`api`) and its flavours.
 - `tooling/`: the host tooling, `HEADSET` in `__init__.py`, in folders by role; `tests/`: its host tests, in the
   same folders. `.github/`: CI and the release workflow.
 - `docs/`: so far only [develop](docs/develop/README.md) ([docs/README.md](docs/README.md)).
