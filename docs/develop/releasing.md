@@ -1,7 +1,7 @@
 # Releasing
 
 **TL;DR.** A pushed, annotated tag that is `headset.json`'s calendar version (`2026.12.0`, a beta `2026.12.0b0`)
-makes the release overpressure downloads (`overpressure headset add hollywood`, the app's
+makes the plugin release overpressure downloads (`overpressure headset add hollywood`, the app's
 *+*): the source zip and its SHA-256, nothing uploaded by hand. Only the headset's team creates its tags
 ([GOVERNANCE.md](https://github.com/overpressure/.github/blob/main/GOVERNANCE.md)).
 
@@ -13,7 +13,7 @@ a release is `YYYY.M.PATCH` (the month without a leading zero, that month's rele
 coming release with `bN` from `b0`, and `main` between releases the next one as a development version
 (`2026.12.0.dev0`); a download of `main` is shown with its commit's time. The tag is the version itself, the same as
 `version` in [headset.json](../../headset.json). A beta is a pre-release: `headset add hollywood` takes it while there
-is no stable release. `api` in `headset.json` names the overpressure headset interface the release needs: every
+is no stable release. `api` in `headset.json` names the plugin API the release needs: every
 overpressure that runs it installs the release, also later ones, and the release's notes name the oldest one.
 
 ## A release
@@ -24,8 +24,8 @@ overpressure that runs it installs the release, also later ones, and the release
    `python scripts/release.py bump beta --version-file devices/hollywood/headset.json` (or `stable`) writes the
    release's version and prints it. That change goes to `main` by pull request.
 3. **The tag.** An annotated tag on that commit of `main`, named exactly as the version: its first line the
-   release's title, the rest the release's own words, what was checked on the headset and what is known not to
-   work. Then push it.
+   release's title (`Meta Quest 2 plugin 2026.12.0 beta 0`), the rest the release's own words, what was checked on
+   the headset and what is known not to work. Then push it.
 
    ```sh
    git tag -a 2026.12.0b0 -F tag-message.md

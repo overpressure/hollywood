@@ -1,6 +1,6 @@
 # The repository
 
-**TL;DR.** This repository is the Meta Quest 2's module for overpressure, dropped into `devices/hollywood/` of an
+**TL;DR.** This repository is the Meta Quest 2 plugin of overpressure, dropped into `devices/hollywood/` of an
 overpressure checkout. `headset.json` names it; `tooling/` holds its host tooling with `HEADSET`, in folders by
 role as the PICO 4's; `tests/` its host tests in the same folders; its private files stay in its own folders of the
 overpressure checkout. Paths here are relative to this repository; commands run from the overpressure checkout's
@@ -8,7 +8,7 @@ root.
 
 ## Files and folders
 
-- `headset.json`: codename, name, version, the headset interface it was made for (`api`), and its flavours, the
+- `headset.json`: codename, name, version, the plugin API it was made for (`api`), and its flavours, the
   systems its install can build (`steamos` alone, so the install asks nothing about it:
   [flavours](https://github.com/overpressure/overpressure/blob/main/docs/develop/adding-a-headset.md#flavours));
   a release zip carries its commit and date.
